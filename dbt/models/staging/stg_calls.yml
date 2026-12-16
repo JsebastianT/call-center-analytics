@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_calls
+    description: Cleaned calls with outcome flags and time attributes.
+    columns:
+      - name: call_id
+        tests: [unique, not_null]
+      - name: call_date
+        tests: [not_null]
+      - name: intent
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [billing_inquiry, payment, order_status, technical_support, plan_change, cancellation, agent_request]
+      - name: channel
+        tests:
+          - accepted_values:
+              arguments:
+                values: [phone, whatsapp]
+      - name: outcome
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [resolved_by_bot, transferred_to_agent, abandoned]
+      - name: call_hour
+        tests: [not_null]

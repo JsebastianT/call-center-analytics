@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: mart_daily_kpis
+    description: Daily contact-center KPIs (volume, containment, abandonment, handle time, sentiment).
+    columns:
+      - name: call_date
+        tests: [unique, not_null]
+      - name: total_calls
+        tests: [not_null]
+  - name: mart_intent_performance
+    description: Bot performance per intent over the last 30 days.
+    columns:
+      - name: intent
+        tests: [unique, not_null]
+  - name: mart_hourly_volume
+    description: Average calls and agent transfers by weekday and hour, for staffing.
+    columns:
+      - name: call_hour
+        tests: [not_null]

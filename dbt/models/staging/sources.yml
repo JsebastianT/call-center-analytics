@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: public
+    tables:
+      - name: raw_calls
+        description: One row per call, loaded daily by the Airflow DAG.
+        loaded_at_field: started_at

@@ -1,0 +1,15 @@
+[project]
+name = "call-center-analytics"
+version = "1.0.0"
+description = "Airflow + dbt ELT for AI voicebot contact-center KPIs."
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
